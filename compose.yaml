@@ -1,0 +1,23 @@
+services:
+  frame-ai:
+    build: .
+    ports:
+      - "${FRAME_AI_BIND_ADDRESS:-127.0.0.1}:${FRAME_AI_PORT:-8765}:8765"
+    environment:
+      FRAME_AI_STATE_FILE: /data/settings.json
+      FRAME_AI_HA_URL: "${FRAME_AI_HA_URL:-}"
+      FRAME_AI_HA_TOKEN: "${FRAME_AI_HA_TOKEN:-}"
+      FRAME_AI_HOSTNAME: "${FRAME_AI_HOSTNAME:-}"
+      FRAME_AI_PROXY: "${FRAME_AI_PROXY:-}"
+    volumes:
+      - type: bind
+        source: "${FRAME_AI_PHOTOS_DIR:-./photos}"
+        target: /photos
+        read_only: true
+        bind:
+          create_host_path: false
+      - frame-ai-data:/data
+    restart: unless-stopped
+
+volumes:
+  frame-ai-data:
